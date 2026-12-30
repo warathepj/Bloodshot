@@ -59,6 +59,6 @@
 
 ยังไม่ได้ทำ / ข้อควรรู้:
 - ยังไม่ได้เรนเดอร์ movie 1080p60 เต็มเรื่อง และไม่ได้ตรวจ temporal flicker/playback ต่อเนื่อง; ซีนเงียบไม่มี audio QA
-- พรีวิวเร็ว (640x360, 30fps, 72 เฟรม, draft SPP 8, 2.4 วิ, เรนเดอร์ 139.5 วิ บน CPU/llvmpipe) เก็บไว้ที่ `docs/media/glass_preview.mp4`
+- พรีวิวเร็ว (640x360, 30fps, 72 เฟรม [f0..f72), draft, SPP 32, 2.4 วิ, เรนเดอร์ 496.7 วิ บน CPU/llvmpipe) เก็บไว้ที่ `docs/media/glass_preview.mp4` (SPP 8 รอบก่อน noisy จึงเรนเดอร์ใหม่)
 - `./scripts/bloodshot check` full repo gate ล้ม 28/3401 tests ในหมวด video/encode/project/install (เช่น FFmpeg transparent/BT.2020/ProRes fixtures, CLI install umask) — เป็นข้อจำกัด host/FFmpeg 8.0 ของ container (CI upstream ใช้ FFmpeg 8.1.3 pinned และ config เฉพาะ) ไม่เกี่ยวกับไฟล์ซีนใหม่; `verify`/`lint`/`qa` ของซีนผ่านหมด
 - ควรอัปเดต `.devcontainer/setup.sh` ให้ใช้ FFmpeg 8.1.3 pinned แบบเดียวกับ CI หากต้องการให้ full gate ผ่าน
