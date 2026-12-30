@@ -1,0 +1,7 @@
+# Upstream anomalyco/bloodshot checkout (built and tested in place)
+/upstream/
+
+# Local scratch
+/target/
+.DS_Store
+*.log

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "skills": {
+    "paths": ["./upstream/bloodshot/skills"],
+  },
+  "instructions": ["AGENTS.md", "upstream/bloodshot/AGENTS.md"],
+  "permissions": [
+    // Everything else asks first; only the Bloodshot dev loop is pre-approved.
+    { "action": "shell", "resource": "*", "effect": "ask" },
+    { "action": "shell", "resource": "git status *", "effect": "allow" },
+    { "action": "shell", "resource": "git diff *", "effect": "allow" },
+    { "action": "shell", "resource": "git log *", "effect": "allow" },
+    { "action": "shell", "resource": "git push *", "effect": "deny" },
+    { "action": "shell", "resource": "ls *", "effect": "allow" },
+    { "action": "shell", "resource": "cat *", "effect": "allow" },
+    // The agent loop runs from upstream/bloodshot (cd + wrapper).
+    { "action": "shell", "resource": "cd upstream/bloodshot*", "effect": "allow" },
+    { "action": "shell", "resource": "./scripts/bloodshot *", "effect": "allow" },
+    { "action": "shell", "resource": "upstream/bloodshot/scripts/bloodshot *", "effect": "allow" },
+    { "action": "shell", "resource": "./scripts/measure *", "effect": "allow" },
+    { "action": "shell", "resource": "upstream/bloodshot/scripts/measure *", "effect": "allow" },
+    { "action": "shell", "resource": "./target/*", "effect": "allow" },
+    { "action": "shell", "resource": "upstream/bloodshot/target/*", "effect": "allow" },
+    { "action": "shell", "resource": "blood *", "effect": "allow" },
+    { "action": "shell", "resource": "bloodshot *", "effect": "allow" },
+    { "action": "skill", "resource": "bloodshot", "effect": "allow" },
+  ],
+}
